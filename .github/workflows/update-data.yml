@@ -1,0 +1,45 @@
+name: Update data
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # 毎時17分(UTC)。間隔を変えるならここ
+  workflow_dispatch:        # Actions 画面から手動実行もできる
+  push:
+    paths:
+      - build_data.py
+      - server.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build data
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}   # 未設定でも動く
+        run: python build_data.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "Update data"
+            git pull --rebase
+            git push
+          fi
