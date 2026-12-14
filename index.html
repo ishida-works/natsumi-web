@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My Teams</title>
 <link id="fav" rel="icon" href="data:,">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
@@ -107,6 +107,42 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--photo
 .mark{position:fixed;right:-70px;bottom:-70px;width:min(62vw,580px);aspect-ratio:1;background:var(--mark,none) center/contain no-repeat;opacity:.07;pointer-events:none;z-index:-1}
 .ni{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px;object-fit:contain;vertical-align:-5px;margin-right:6px}
 @media(max-width:860px){main,.hero{grid-template-columns:1fr}#hero{min-width:0}.tr{grid-template-columns:56px 1fr auto}.tr>:nth-child(3){grid-column:1/-1;order:5}}
+/* ===== PC・スマホ向けの調整 ===== */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#hero{-webkit-backdrop-filter:blur(8px)}
+.row>*,.tr>*{min-width:0}
+.vg{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.scroll{-webkit-overflow-scrolling:touch}
+@media(min-width:1400px){body{font-size:16px}.wrap,main{max-width:1240px}}
+@media(hover:none) and (pointer:coarse){.seg button,select,.x,nav button{min-height:40px;padding:6px 14px}.row{padding:12px 4px}}
+@media(max-width:860px){
+ .band{padding:12px 14px 56px}
+ .hero{margin-top:24px;gap:16px}
+ .id{gap:14px;align-items:center}
+ h1{font-size:clamp(48px,15vw,96px)}
+ nav{flex-wrap:nowrap;overflow-x:auto;gap:10px;margin:0 -14px;padding:0 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ nav::-webkit-scrollbar{display:none}
+ nav .lg{flex:none;flex-wrap:nowrap}
+ nav button{white-space:nowrap}
+ main{margin:16px auto;padding:0 12px;gap:14px}
+ section{padding:14px 12px}
+ .ctl{width:100%}
+}
+@media(max-width:560px){
+ body{font-size:14px}
+ h1{font-size:clamp(44px,17vw,72px)}
+ h2{font-size:20px}
+ #logo{width:64px;height:64px;padding:8px}
+ .sb{font-size:34px}.sb img{width:36px;height:36px}
+ .row{grid-template-columns:70px 1fr auto;gap:6px}
+ .bx th,.bx td{font-size:12px;padding:5px 6px}
+ .bx th:first-child,.bx td:first-child{position:sticky;left:0;z-index:1;background:var(--card)}
+ .bx tr.tot td:first-child{background:var(--card2)}
+ select{font-size:16px}
+ .credit{font-size:10px}
+ #pic{left:50%!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(260px,calc(100vw - 24px))}
+}
 </style>
 </head>
 <body>
@@ -302,6 +338,8 @@ $('#game').addEventListener('mouseout',e=>{if(e.target.closest('.pl'))hidePic()}
 $('#game').addEventListener('focusin',e=>{const p=e.target.closest('.pl');if(p)showPic(p)});
 $('#game').addEventListener('focusout',hidePic);
 window.addEventListener('scroll',hidePic,{passive:true});
+// スマホ: 選手名をタップで表示、ほかの場所をタップで閉じる
+document.addEventListener('click',e=>{const p=e.target.closest('#game .pl');p?showPic(p):hidePic()});
 const POS={nba:{PG:'ポイントガード',SG:'シューティングガード',SF:'スモールフォワード',PF:'パワーフォワード',C:'センター',G:'ガード',F:'フォワード','G-F':'ガード/フォワード','F-C':'フォワード/センター','F-G':'フォワード/ガード','C-F':'センター/フォワード'},
  nhl:{C:'センター',LW:'レフトウイング',RW:'ライトウイング',W:'ウイング',F:'フォワード',D:'ディフェンスマン',G:'ゴーリー'},
  mlb:{P:'投手',SP:'先発投手',RP:'救援投手',CP:'抑え投手',C:'捕手','1B':'一塁手','2B':'二塁手','3B':'三塁手',SS:'遊撃手',LF:'左翼手',CF:'中堅手',RF:'右翼手',OF:'外野手',IF:'内野手',DH:'指名打者',PH:'代打',PR:'代走'}};
